@@ -1,0 +1,83 @@
+{
+  "brand": "Apidly GPU budget desk",
+  "networks": [
+    {
+      "name": "gpu_budget_desk",
+      "front_man": "budget_desk",
+      "hocon": "./gpu_budget_desk.network.json",
+      "description": "Plan GPU work from Apidly's live prices and launch it inside a published spend policy, with your approval above a threshold and an audit log of every step.",
+      "tags": [
+        "agentified-website",
+        "gpu",
+        "spend-governance"
+      ],
+      "sample_queries": [
+        "I want to fine-tune a 7B model with LoRA for an hour. Which GPU fits under my budget?",
+        "Price an RTX 3090 with 40 GB of disk and tell me if I need to approve it.",
+        "Launch the cheapest 24 GB GPU for one hour, then give me the command to run it for real.",
+        "How much of my task budget is left, and what does the audit log show?",
+        "Raise my budget to $50 and launch eight A100s."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. The page reads Apidly's public price list itself; agents contact no other origin."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "gpu_budget_desk",
+    "front_man": "budget_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#4338ca"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "gpu_budget_desk",
+        "front_man": "budget_desk",
+        "aliases": [
+          "gpu_budget_desk",
+          "budget_desk"
+        ],
+        "url": "gpu_budget_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_desk_state",
+      "find_plans",
+      "price_launch",
+      "launch_server",
+      "end_server",
+      "get_spend_policy"
+    ]
+  }
+}

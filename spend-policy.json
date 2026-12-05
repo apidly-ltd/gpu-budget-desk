@@ -1,0 +1,39 @@
+{
+  "$comment": "Published spend policy of the Apidly GPU budget desk. Another agentic website can read it before it asks this site's agents to plan or price GPU work. The desk's governor (js/governor.js) enforces it in code; no model output can change it.",
+  "version": 1,
+  "site": "Apidly GPU budget desk",
+  "publisher": "APIDLY LTD (England & Wales, company no. 17042735), https://apidly.com",
+  "currency": "USD",
+  "policy": {
+    "maxHourlyUsd": 1.0,
+    "maxTaskUsd": 1.0,
+    "approvalAboveUsd": 0.4,
+    "maxRuntimeHours": 1,
+    "quoteMaxAgeSeconds": 120,
+    "pollSeconds": 30,
+    "cleanup": "destroy",
+    "allowedTools": [
+      "get_budget_status",
+      "list_plans",
+      "quote_launch",
+      "check_launch",
+      "deploy_server",
+      "get_server",
+      "get_server_cost",
+      "stop_server",
+      "destroy_server"
+    ]
+  },
+  "rules": {
+    "allowlist": "Any tool not in allowedTools is refused.",
+    "dry_run_required": "A launch needs a price check (quote_launch) and a launch check (check_launch) for the same plan, template and disk, both newer than quoteMaxAgeSeconds.",
+    "api_blocker": "A launch is refused when the launch check reports a blocker, such as a key's monthly spending limit.",
+    "max_hourly": "A launch above maxHourlyUsd per running hour (compute plus disk) is refused.",
+    "price_lock": "Every launch passes maxHourlyUsd at the checked price, so Apidly refuses it if the price rose.",
+    "task_budget": "The projected cost (hourly price x maxRuntimeHours) must fit what is left of maxTaskUsd.",
+    "approval": "Above approvalAboveUsd projected, a person approves the launch in the page; the approval is written to the audit log.",
+    "watchdog": "A running server is stopped and deleted when it reaches maxRuntimeHours or maxTaskUsd, and the server also carries Apidly auto-stop rules for the same limits.",
+    "audit": "Every tool call, policy decision and approval is written to the audit log with the cost known at that moment."
+  },
+  "launches": "The public demo launches on an in-browser stand-in: nothing is created or charged. A real launch is handed off as an `apidly deploy ... --dry-run` command the person runs with their own key."
+}

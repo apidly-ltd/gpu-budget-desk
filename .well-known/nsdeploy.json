@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "gpu_budget_desk",
+      "front_man": "budget_desk",
+      "aliases": [
+        "gpu_budget_desk",
+        "budget_desk"
+      ],
+      "url": "gpu_budget_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

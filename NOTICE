@@ -1,0 +1,16 @@
+Apidly GPU budget desk
+Copyright 2026 APIDLY LTD
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It includes, unchanged, the browser runtime in runtime/, copied from
+skills/agentify-website/runtime/ in https://github.com/cognizant-ai-labs/agentic-web
+(Apache License 2.0, see runtime/LICENSE.txt and runtime/README.md), which is itself
+a copy of the nsdeploy browser runtime with the edits listed in runtime/README.md.
+
+tests/scripted_model.mjs is copied from the same skill's
+templates/tests/ (Apache License 2.0). site.js and the assistant styles in styles.css
+start from that skill's templates.
+
+js/governor.js is ported from 12-agent-spend-governance in
+https://github.com/apidly-ltd/apidly-examples (Apache License 2.0).

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Apidly GPU budget desk: agents that spend inside your limits</title>
+    <meta name="description" content="An open agentic website: an agent network plans and launches GPU work from Apidly's live prices under a published spend policy, with human approval above a threshold and an audit log.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; frame-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+    <meta name="referrer" content="no-referrer">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="alternate" type="application/json" href="agent-manifest.json" title="Agent manifest">
+    <script type="module" src="js/view.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the desk</a>
+    <header class="top">
+      <div class="wrap">
+        <p class="brand"><span class="logo" aria-hidden="true">▣</span> Apidly <span class="muted">GPU budget desk</span></p>
+        <h1>Agents that can spend, inside limits they cannot talk their way around</h1>
+        <p class="lead">Describe a GPU job. An agent network picks a plan from Apidly's live prices, prices the launch twice, and launches only inside the spend policy below. Above your approval threshold it asks you first, and every step goes into the audit log.</p>
+        <ul class="facts">
+          <li>Runs in your browser with your own LLM key</li>
+          <li>Launches use an offline stand-in: nothing is created or charged</li>
+          <li>Real launches are handed off as a command you run</li>
+        </ul>
+      </div>
+    </header>
+
+    <main id="main" class="wrap layout">
+      <div class="desk">
+        <section id="policy" class="card" aria-labelledby="policy-heading">
+          <h2 id="policy-heading"><span class="step" aria-hidden="true">1</span> Spend policy</h2>
+          <p class="hint">The governor enforces this in code. The assistant can read it but has no tool to change it. Published defaults: <a href="spend-policy.json">spend-policy.json</a>.</p>
+          <form id="policy-form" class="grid4" novalidate>
+            <label>Max price per hour
+              <span class="field"><span aria-hidden="true">$</span><input id="p-maxHourly" name="maxHourlyUsd" type="number" step="0.01" min="0.01" max="100" required inputmode="decimal" aria-describedby="policy-msg"></span>
+            </label>
+            <label>Task budget
+              <span class="field"><span aria-hidden="true">$</span><input id="p-maxTask" name="maxTaskUsd" type="number" step="0.01" min="0.01" max="1000" required inputmode="decimal" aria-describedby="policy-msg"></span>
+            </label>
+            <label>Ask me above
+              <span class="field"><span aria-hidden="true">$</span><input id="p-approval" name="approvalAboveUsd" type="number" step="0.01" min="0" max="1000" required inputmode="decimal" aria-describedby="policy-msg"></span>
+            </label>
+            <label>Max runtime
+              <span class="field"><input id="p-runtime" name="maxRuntimeHours" type="number" step="0.25" min="0.25" max="72" required inputmode="decimal" aria-describedby="policy-msg"><span aria-hidden="true">h</span></span>
+            </label>
+            <div class="row">
+              <button id="policy-save" type="submit">Save policy</button>
+              <p id="policy-msg" class="msg" role="status"></p>
+            </div>
+          </form>
+          <div class="meter-row">
+            <span>Task budget used</span>
+            <meter id="budget-meter" min="0" max="1" value="0" aria-describedby="budget-text"></meter>
+            <span id="budget-text" class="mono">$0.000 of $1.00</span>
+          </div>
+        </section>
+
+        <section id="prices" class="card" aria-labelledby="prices-heading">
+          <h2 id="prices-heading"><span class="step" aria-hidden="true">2</span> Live GPU prices</h2>
+          <p id="prices-status" class="hint" role="status">Loading Apidly's public price list…</p>
+          <form id="plan-filter" class="grid3">
+            <label>Least GPU memory
+              <select id="f-vram" name="minVramGb">
+                <option value="0">Any</option>
+                <option value="12">12 GB</option>
+                <option value="16">16 GB</option>
+                <option value="24" selected>24 GB</option>
+                <option value="48">48 GB</option>
+                <option value="80">80 GB</option>
+              </select>
+            </label>
+            <label>GPU name contains
+              <input id="f-model" name="gpuModel" type="text" maxlength="40" placeholder="4090, A100…" autocomplete="off">
+            </label>
+            <label>Disk (GB)
+              <input id="f-disk" name="diskGb" type="number" min="10" max="2000" step="1" value="40" inputmode="numeric">
+            </label>
+          </form>
+          <div class="table-wrap">
+            <table id="plans-table">
+              <caption class="sr-only">Cheapest plans that match the filter</caption>
+              <thead>
+                <tr><th scope="col">Plan</th><th scope="col">GPU memory</th><th scope="col">Per hour</th><th scope="col">Projected</th><th scope="col">Policy</th><th scope="col"><span class="sr-only">Action</span></th></tr>
+              </thead>
+              <tbody id="plans-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="launch" class="card" aria-labelledby="launch-heading">
+          <h2 id="launch-heading"><span class="step" aria-hidden="true">3</span> Launch desk</h2>
+          <div id="pricing-card" class="panel">
+            <p class="muted">No price check yet. Price a plan above, or ask the assistant.</p>
+          </div>
+          <div class="row">
+            <button id="launch-btn" type="button" disabled>Launch on the stand-in</button>
+            <label class="inline">Stand-in answers
+              <select id="scenario"></select>
+            </label>
+          </div>
+          <div id="server-card" class="panel">
+            <p class="muted">No server running.</p>
+          </div>
+          <div class="row">
+            <button id="end-btn" type="button" class="secondary" disabled>End the server</button>
+            <p id="launch-msg" class="msg" role="status"></p>
+          </div>
+          <p class="hint">On the stand-in one simulated hour passes every real minute, so the watchdog and Apidly's auto-stop rules can be seen at work.</p>
+        </section>
+
+        <section id="handoff" class="card" aria-labelledby="handoff-heading">
+          <h2 id="handoff-heading"><span class="step" aria-hidden="true">4</span> Hand-off: the real launch</h2>
+          <p class="hint">Run these in your own terminal with the <a href="https://www.npmjs.com/package/@apidlyltd/cli">Apidly CLI</a> and your own key. Your key never touches this page. The first line creates nothing; drop <code>--dry-run</code> to launch at no more than the checked price.</p>
+          <div class="cmd">
+            <pre id="cmd-dryrun" tabindex="0" aria-label="Dry-run command">Price a plan first.</pre>
+            <button type="button" class="copy" data-copy="cmd-dryrun" disabled>Copy</button>
+          </div>
+          <p class="hint">After the launch, put the same limits on the server itself:</p>
+          <div class="cmd">
+            <pre id="cmd-automation" tabindex="0" aria-label="Auto-stop command">Price a plan first.</pre>
+            <button type="button" class="copy" data-copy="cmd-automation" disabled>Copy</button>
+          </div>
+          <p id="copy-msg" class="msg" role="status"></p>
+        </section>
+
+        <section id="audit" class="card" aria-labelledby="audit-heading">
+          <h2 id="audit-heading"><span class="step" aria-hidden="true">5</span> Audit log</h2>
+          <p class="hint">Every tool call, policy decision and approval, with the cost known at that moment.</p>
+          <div class="table-wrap audit-wrap">
+            <table>
+              <caption class="sr-only">Audit log, newest first</caption>
+              <thead><tr><th scope="col">#</th><th scope="col">Time</th><th scope="col">Type</th><th scope="col">Tool</th><th scope="col">Decision</th><th scope="col">Cost</th><th scope="col">Spent</th></tr></thead>
+              <tbody id="audit-body"></tbody>
+            </table>
+          </div>
+          <div class="row">
+            <button id="audit-download" type="button" class="secondary">Download JSONL</button>
+          </div>
+        </section>
+      </div>
+
+      <aside class="side">
+        <section id="assistant" class="assistant card" aria-labelledby="assistant-heading">
+          <h2 id="assistant-heading">Ask the desk</h2>
+          <p>Ask which GPU fits a job, price it, launch it inside your policy, or get the command for a real launch.</p>
+          <p class="assistant-note">Your messages and the desk's data go to the LLM provider you choose in the settings below. Your key stays in this tab only (sessionStorage) and goes nowhere but that provider. You confirm every launch before it happens.</p>
+          <div class="row">
+            <button id="forget-key" type="button" class="secondary">Forget my key</button>
+            <p id="key-msg" class="msg" role="status"></p>
+          </div>
+          <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the desk directly.</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div data-ns-slot="agents"></div>
+            </div>
+            <div data-ns-slot="settings"></div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="wrap foot">
+      <p>Open source under the Apache License 2.0. Agent network: <a href="gpu_budget_desk.network.json">gpu_budget_desk.network.json</a> · manifest: <a href="agent-manifest.json">agent-manifest.json</a> · spend policy: <a href="spend-policy.json">spend-policy.json</a>. Built on the <a href="https://github.com/cognizant-ai-labs/agentic-web">open agentic web specification</a> and its browser runtime.</p>
+      <p>By <a href="https://apidly.com">Apidly</a>, an AI developer platform from APIDLY LTD (England &amp; Wales, company no. 17042735). Prices are read live from apidly.com's public price list.</p>
+    </footer>
+  </body>
+</html>
