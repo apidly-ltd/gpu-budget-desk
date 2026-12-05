@@ -1,0 +1,22 @@
+name: Bug report
+description: The desk or its spend policy does not behave as documented.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what you got instead.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output or workflow snippet
+      description: Command output, log lines or the relevant workflow step. Remove API keys and secrets.
+      render: shell
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: Browser and version, and the LLM provider you used.
