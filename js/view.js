@@ -104,7 +104,7 @@ const View = {
       const policy = el("td");
       policy.append(p.withinPolicy ? badge(p.needsApproval ? "Needs approval" : "Within policy", p.needsApproval ? "warn" : "ok") : badge("Over limit", "bad"));
       const action = el("td");
-      const button = el("button", "Price it", { type: "button", class: "small secondary", "aria-label": `Price ${p.name}` });
+      const button = el("button", "Price it", { type: "button", class: "small secondary", "aria-label": `Price it: ${p.name}` });
       button.addEventListener("click", () => View.price(p.id, p.suggestedDiskGb));
       action.append(button);
       row.append(name, el("td", `${p.vramGb} GB`), el("td", p.hourlyWithDisk, { class: "mono" }), el("td", p.projectedForPolicyRuntime, { class: "mono" }), policy, action);

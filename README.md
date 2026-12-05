@@ -1,5 +1,9 @@
 # Apidly GPU budget desk
 
+[![CI](https://github.com/apidly-ltd/gpu-budget-desk/actions/workflows/test.yml/badge.svg)](https://github.com/apidly-ltd/gpu-budget-desk/actions/workflows/test.yml)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/apidly-ltd/gpu-budget-desk/badge)](https://securityscorecards.dev/viewer/?uri=github.com/apidly-ltd/gpu-budget-desk)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+
 **Agents that can spend, inside limits they cannot talk their way around.**
 
 An open agentic website, built to the
@@ -158,3 +162,5 @@ agentic-web project's copy of the nsdeploy browser runtime (Apache 2.0, `runtime
 
 Built by [Apidly](https://apidly.com), an AI developer platform from APIDLY LTD (England & Wales,
 company no. 17042735). hello@apidly.com
+
+Built by [APIDLY LTD](https://apidly.com). More runnable examples: [apidly-examples](https://github.com/apidly-ltd/apidly-examples). See also [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and the [changelog](CHANGELOG.md).
