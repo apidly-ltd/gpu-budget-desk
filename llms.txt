@@ -1,0 +1,22 @@
+# Apidly GPU budget desk
+
+> An open agentic website (Worldwide Agentic Web MVP specification). An agent network runs in the visitor's browser on the visitor's own LLM key, plans GPU work from Apidly's live public prices, and launches it only inside a published spend policy, with human approval above a threshold and an audit log of every step. Launches run on an in-browser stand-in of the Apidly API: nothing is created or charged. Apache-2.0, by APIDLY LTD (https://apidly.com).
+
+## Agent files (public, CORS enabled)
+
+- [agent-manifest.json](https://apidly-ltd.github.io/gpu-budget-desk/agent-manifest.json): site manifest, network `gpu_budget_desk`, front agent `budget_desk`, router metadata, peer policy
+- [gpu_budget_desk.network.json](https://apidly-ltd.github.io/gpu-budget-desk/gpu_budget_desk.network.json): resolved agent network (agents `budget_desk` and `gpu_planner`)
+- [links.json](https://apidly-ltd.github.io/gpu-budget-desk/links.json): peer-network link map
+- [spend-policy.json](https://apidly-ltd.github.io/gpu-budget-desk/spend-policy.json): the spend policy the desk's governor enforces in code, with the rule behind each refusal
+- [.well-known/nsdeploy.json](https://apidly-ltd.github.io/gpu-budget-desk/.well-known/nsdeploy.json): optional discovery metadata
+
+## Calling this network from another agentic website
+
+- Network URL: https://apidly-ltd.github.io/gpu-budget-desk/gpu_budget_desk
+- Shared reads through the action bridge (bridge/bridge-actions.js): `get_spend_policy`, `find_plans`
+- Launches stay on this site's page and always ask the person first.
+
+## Source
+
+- [Repository](https://github.com/apidly-ltd/gpu-budget-desk): code, tests, README
+- [Command-line version](https://github.com/apidly-ltd/apidly-examples/tree/main/12-agent-spend-governance)

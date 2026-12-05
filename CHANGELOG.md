@@ -8,6 +8,7 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - "Price it" buttons now include the visible text in their accessible name (axe `label-content-name-mismatch`).
 
 ### Added
+- `llms.txt`: plain-text summary of the site and its public agent files.
 - Security policy, contributing guide, code of conduct, Dependabot, CI, Scorecard and CodeQL workflows.
 
 ## [0.1.0] - 2026-12-04

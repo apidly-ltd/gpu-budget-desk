@@ -136,6 +136,7 @@ site-actions.js   the website_* tools
 gpu_budget_desk.hocon / .network.json   agent network (source / resolved)
 agent-manifest.json, links.json, agent-mcp.json, .well-known/   public agent files
 spend-policy.json the published spend policy
+llms.txt          plain-text summary of the site and its agent files for LLMs and crawlers
 bridge/           what other agentic websites can call
 runtime/          the spec's browser runtime, unchanged
 data/prices-snapshot.json   fallback copy of the public price list
