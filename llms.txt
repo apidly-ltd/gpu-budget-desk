@@ -16,6 +16,10 @@
 - Shared reads through the action bridge (bridge/bridge-actions.js): `get_spend_policy`, `find_plans`
 - Launches stay on this site's page and always ask the person first.
 
+## Tools for peers
+
+- `node tools/check_spend_policy.mjs <spend-policy.json URL> --max-hourly N --max-task N`: validates the policy and checks it fits your limits (in the repository)
+
 ## Source
 
 - [Repository](https://github.com/apidly-ltd/gpu-budget-desk): code, tests, README

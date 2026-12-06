@@ -101,10 +101,20 @@ the agentic-web repository, which sends them.
 node --test "tests/*.test.mjs"   # Node 22 or newer
 ```
 
-44 tests, no network: the governor's rules one by one (`tests/governor.test.mjs`), the desk end to
+48 tests, no network: the governor's rules one by one (`tests/governor.test.mjs`), the desk end to
 end on the stand-in with the price snapshot, the watchdog, the scenarios, the hand-off flags and
 the published policy file (`tests/desk.test.mjs`), and the network, manifest, actions and dialog
-with the real runtime driven by a scripted model (`tests/agentified.test.mjs`).
+with the real runtime driven by a scripted model (`tests/agentified.test.mjs`), plus the peer-side policy checker (`tests/spend-policy-check.test.mjs`).
+
+## For other agentic websites: check this desk's policy before you delegate
+
+```shell
+node tools/check_spend_policy.mjs https://apidly-ltd.github.io/gpu-budget-desk/spend-policy.json --max-hourly 2 --max-task 5 --require-approval
+```
+
+It validates the published `spend-policy.json` and exits 0 only if the limits fit inside yours (1 = invalid or
+outside your limits, 2 = unreadable). No dependencies; `validateSpendPolicy` and `fitsLimits` can be imported.
+Any site can publish the same file shape next to its agent network.
 
 To check the network against the spec's builder:
 
@@ -136,6 +146,7 @@ site-actions.js   the website_* tools
 gpu_budget_desk.hocon / .network.json   agent network (source / resolved)
 agent-manifest.json, links.json, agent-mcp.json, .well-known/   public agent files
 spend-policy.json the published spend policy
+tools/check_spend_policy.mjs  peer-side validator for a published spend policy
 llms.txt          plain-text summary of the site and its agent files for LLMs and crawlers
 bridge/           what other agentic websites can call
 runtime/          the spec's browser runtime, unchanged
