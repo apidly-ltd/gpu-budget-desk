@@ -72,8 +72,8 @@ read what this desk's agents may commit to before it delegates. Launches stay on
 
 ## Your LLM key
 
-Open **⚙ AI model settings** in the assistant and pick a provider (Otari, OpenRouter, OpenAI,
-Anthropic, Google AI Studio, Groq, a local model, …). The site never pays for model calls and has no
+Open **⚙ AI model settings** in the assistant and pick a provider (Otari, any OpenAI-compatible
+router, a local model, …). The site never pays for model calls and has no
 server that could receive your key.
 
 - The key stays in this tab's **sessionStorage** only. [`js/session-keys.js`](js/session-keys.js)
