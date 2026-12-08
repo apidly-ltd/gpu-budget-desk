@@ -28,7 +28,7 @@ as an `apidly deploy ... --dry-run` command you run yourself.
 | **Launches** | Run on an in-browser stand-in of the Apidly API ([`js/mock-apidly.js`](js/mock-apidly.js)) with the same tool names and result shapes as Apidly's MCP server, priced from the live list. Nothing is created or charged. One simulated hour passes per real minute. |
 | **Two layers of limits** | The desk's watchdog stops and deletes the server at the policy's runtime or budget. The server also carries Apidly-side auto-stop rules (`maxRuntimeHours`, `spendCapCents`), and the stand-in refuses launches above the price lock, as Apidly does. |
 | **Audit log** | Every tool call, policy decision, approval, watchdog action and cleanup, with the cost known at that moment. Download as JSON lines, the format the command-line agent writes. |
-| **Hand-off** | `apidly deploy --plan … --template pytorch --disk … --label … --expected-price … --dry-run` and `apidly automation set SERVER_ID --max-runtime-hours … --spend-cap …`, using the flags of the [Apidly CLI](https://github.com/apidly-ltd/apidly-cli) (`@apidly/cli`). Your Apidly key never touches the page. |
+| **Hand-off** | `apidly deploy --plan … --template pytorch --disk … --label … --expected-price … --dry-run` and `apidly automation set SERVER_ID --max-runtime-hours … --spend-cap …`, using the flags of the [Apidly CLI](https://github.com/apidly-ltd/apidly-cli). Your Apidly key never touches the page. |
 | **Scenarios** | Switch the stand-in to "key reached its monthly spending limit" or "price rises between check and launch" to see those rules refuse. |
 
 | Approval above the threshold | Hand-off | Audit log |

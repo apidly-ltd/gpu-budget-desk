@@ -55,7 +55,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .panel dd { margin: 0; font-weight: 600; }
 
 label { display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; font-weight: 600; }
-label.inline { flex-direction: row; align-items: center; gap: 8px; font-weight: 500; }
+label.inline { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 500; max-width: 100%; }
+label.inline select { max-width: 100%; }
 input, select { font: inherit; padding: 7px 9px; border: 1px solid #b6bbcb; border-radius: 8px; background: #fff; color: var(--fg); min-width: 0; }
 .field { display: flex; align-items: center; gap: 6px; font-weight: 500; }
 .field input { width: 100%; }
@@ -79,7 +80,7 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .meter-row { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 0.92rem; }
 .meter-row meter { flex: 1; height: 16px; }
 
-.table-wrap { overflow-x: auto; }
+.table-wrap { overflow-x: auto; position: relative; }
 table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
 th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
 th { color: var(--muted); font-weight: 600; font-size: 0.85rem; }

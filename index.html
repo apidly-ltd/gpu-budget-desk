@@ -5,6 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Apidly GPU budget desk: agents that spend inside your limits</title>
     <meta name="description" content="An open agentic website: an agent network plans and launches GPU work from Apidly's live prices under a published spend policy, with human approval above a threshold and an audit log.">
+    <link rel="canonical" href="https://apidly-ltd.github.io/gpu-budget-desk/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Apidly">
+    <meta property="og:title" content="Apidly GPU budget desk: agents that spend inside your limits">
+    <meta property="og:description" content="An open agentic website: an agent plans GPU work from Apidly's live prices under a published spend policy, with approval above a threshold and an audit log. Launches run on a simulated stand-in, so nothing is charged.">
+    <meta property="og:url" content="https://apidly-ltd.github.io/gpu-budget-desk/">
+    <meta property="og:image" content="https://apidly-ltd.github.io/gpu-budget-desk/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The Apidly GPU budget desk: spend policy, live GPU prices and launch desk">
+    <meta name="twitter:card" content="summary_large_image">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; frame-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
     <meta name="referrer" content="no-referrer">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -22,7 +33,7 @@
         <p class="lead">Describe a GPU job. An agent network picks a plan from Apidly's live prices, prices the launch twice, and launches only inside the spend policy below. Above your approval threshold it asks you first, and every step goes into the audit log.</p>
         <ul class="facts">
           <li>Runs in your browser with your own LLM key</li>
-          <li>Launches use an offline stand-in: nothing is created or charged</li>
+          <li>Launches are simulated on an offline stand-in: nothing is created or charged</li>
           <li>Real launches are handed off as a command you run</li>
         </ul>
       </div>
@@ -113,7 +124,7 @@
 
         <section id="handoff" class="card" aria-labelledby="handoff-heading">
           <h2 id="handoff-heading"><span class="step" aria-hidden="true">4</span> Hand-off: the real launch</h2>
-          <p class="hint">Run these in your own terminal with the <a href="https://www.npmjs.com/package/@apidlyltd/cli">Apidly CLI</a> and your own key. Your key never touches this page. The first line creates nothing; drop <code>--dry-run</code> to launch at no more than the checked price.</p>
+          <p class="hint">Run these in your own terminal with the <a href="https://github.com/apidly-ltd/apidly-cli">Apidly CLI</a> and your own key. Your key never touches this page. The first line creates nothing; drop <code>--dry-run</code> to launch at no more than the checked price.</p>
           <div class="cmd">
             <pre id="cmd-dryrun" tabindex="0" aria-label="Dry-run command">Price a plan first.</pre>
             <button type="button" class="copy" data-copy="cmd-dryrun" disabled>Copy</button>
@@ -166,7 +177,7 @@
 
     <footer class="wrap foot">
       <p>Open source under the Apache License 2.0. Agent network: <a href="gpu_budget_desk.network.json">gpu_budget_desk.network.json</a> · manifest: <a href="agent-manifest.json">agent-manifest.json</a> · spend policy: <a href="spend-policy.json">spend-policy.json</a>. Built on the <a href="https://github.com/cognizant-ai-labs/agentic-web">open agentic web specification</a> and its browser runtime.</p>
-      <p>By <a href="https://apidly.com">Apidly</a>, an AI developer platform from APIDLY LTD (England &amp; Wales, company no. 17042735). Prices are read live from apidly.com's public price list.</p>
+      <p>By <a href="https://apidly.com">Apidly</a> (<a href="https://apidly.com/docs">docs</a>), an AI developer platform from APIDLY LTD (England &amp; Wales, company no. 17042735). Prices are read live from apidly.com's public price list.</p>
     </footer>
   </body>
 </html>
