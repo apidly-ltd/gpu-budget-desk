@@ -84,7 +84,7 @@ export function cleanLabel(label) {
 
 /**
  * The hand-off: the real launch, run by the person in their own terminal with their own key.
- * Flags match `apidly deploy` and `apidly automation set` in @apidlyltd/cli.
+ * Flags match `apidly deploy` and `apidly automation set` in @apidly/cli.
  *
  * :param o: {planId, templateId, diskGb, label, hourlyUsd, policy}
  * :return: {dryRun, deploy, automation}: three command lines.
