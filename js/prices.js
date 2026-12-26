@@ -46,7 +46,7 @@ export function normalizePrices(json) {
  */
 export async function loadPrices(fetchImpl = fetch) {
   try {
-    const response = await fetchImpl(PRICES_URL, { credentials: "omit", cache: "no-store" });
+    const response = await fetchImpl(PRICES_URL, { credentials: "omit", cache: "no-store", signal: AbortSignal.timeout(10000) });
     if (!response.ok) throw new Error(`apidly.com answered ${response.status}`);
     return { source: "live", ...normalizePrices(await response.json()) };
   } catch (error) {
